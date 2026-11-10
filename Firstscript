@@ -1,0 +1,49 @@
+// comment 
+print ('hellow world')
+print (42)
+var the_answer = 42 
+print (the_answer);
+
+var Name = 'bailey';
+print (Name);
+
+var city = 'San Francisco';
+print (city);
+
+var population = 873965;
+print (population);
+print('The value for the population variable is:', population);
+var cities = ['San Francisco', 'Los Angeles', 'New York', 'Atlanta'];
+print (cities);
+var cityData = {
+    'city': 'San Francisco',
+    'coordinates': [-122.4194, 37.7749],
+    'population': 873965
+};
+print(cityData);
+var my_hello_function = function(string) {
+  return 'Hello ' + string + '!';
+};
+print(my_hello_function('world'));
+var greet = function(name) {
+    return 'Hello ' + name;
+};
+print(greet('world'));
+print(greet('Readers'));
+
+//get earth engine working
+
+var a = 1 
+var b = 2 
+print (a+b) //javascript 
+
+var c = ee.Number(1)
+var d = ee.Number(2)
+
+var result = c.add(d)
+print (result)
+
+var yearlist = ee.List.sequence(1980,2020,5); 
+print (yearlist)
+
+
