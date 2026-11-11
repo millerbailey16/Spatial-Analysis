@@ -39,10 +39,29 @@ var slopeOutput2 = taranakiSlope.reduceRegion({
 print ('slopeOutput2', slopeOutput2) // same answer
 
 // Use reduce regions with a different reducer (Max)
-var elevation = ee.Image("USDOS/LISB_SIMPLE/2017")
+var elevation = ee.Image("CGIAR/SRTM90_V4")
 var elevOutput_Max = elevation.reduceRegion({
   reducer: ee.Reducer.max(), // we compute the max of all pixel values in the national park
   geometry: taranaki,
   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
 })
 print ('elevOutput_Max', elevOutput_Max)
+
+// Use reduce regions with a different reducer (min)
+var elevOutput_Min = elevation.reduceRegion({
+  reducer: ee.Reducer.min(), // we compute the min of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+})
+print ('elevOutput_Min', elevOutput_Min)
+
+// Use reduce regions with a different reducer
+var elevOutput_MinMax = elevation.reduceRegion({
+  reducer: ee.Reducer.minMax(), // we compute the mean of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+})
+print ('elevOutput_MinMax', elevOutput_MinMax)
+
+
+
