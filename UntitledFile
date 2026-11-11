@@ -9,5 +9,43 @@ print(srtm)
 Map.addLayer(srtm, {palette:["9ad5ca","acdde7","adb9e3","a379c9","b744b8"], min:0,max: 3000},'srtm')
 
 //vizualize a feature collection
-var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
-Map.addLayer(wdpa, {color:'orange'}, 'wdpa')
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+Map.addLayer(protected_areas, {color:'orange'}, 'wdpa')
+
+print ('No of protected areas:', protected_areas.size())
+print (protected_areas)
+print (protected_areas.first()) // looking just at the first feature is much faster.
+
+// Filter only for level II protected areas
+var national_parks = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
+print ('National parks size', national_parks.size())
+Map.addLayer(national_parks, {color: 'lime'}, 'National Parks')
+
+
+// Import countries
+var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+print ('countries', countries) // look at it. // how to find a country name?
+Map.addLayer(countries) // look at it.
+
+// New Zealand only
+var nz = countries.filter(ee.Filter.eq('country_co', 'NZ'))
+Map.addLayer(nz, {color:'white'}, 'nz') // look at it.
+
+// Spatial filter PAs only in NZ
+var nz_pas = protected_areas.filter(ee.Filter.bounds(nz)) //import data
+print ('Number of PAs in NZ:', nz_pas.size())
+Map.addLayer(nz_pas, {color:'pink'}, 'NZ PAs only')
+
+//how many national parks are in NZ 
+
+var nz = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")// import data 
+        .filter(ee.Filter.eq('country_co','NZ')) //text filter all countries 
+        
+var nz_nps = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+        .filter(ee.Filter.eq('IUCN_CAT','II')) //text filter NZ PAs to ICUN 2 
+        .filter(ee.Filter.bounds (nz)) //spatial filter all PAs to NZ 
+        
+print ('No. NPs in NZ:', nz_nps.size()) //18 
+Map.addLayer(nz_nps, {color: '#4a87f2'}, 'NZ National Parks')
+
+
