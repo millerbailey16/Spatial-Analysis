@@ -63,19 +63,32 @@ var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_5deg');
 
 Map.addLayer(grid, {color: 'white'}, '5 Degree Grid');
 
-// Load global coastline
-var coastline = ee.FeatureCollection('ACTUAL_DATASET_ID');
+// Import a coastline
+var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1');
 
-// Filter grid to coastline
-var coastGrids = grid.filterBounds(coastline);
+Map.addLayer(coast, {color: 'yellow'}, 'coast');
+// Filter grid to global coastline
+var coastGrids = grid.filterBounds(coast);
+
+Map.addLayer(coastGrids, {color: 'light blue'}, 'Coastal Grids');
 
 // Calculate population change
 var pop_change = population_2015
   .subtract(population_2000)
-  .clip(coastGrids);
+  .clip(coastGrids) // remember this should be your grid
+Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', true, 0.9)
 
-Map.addLayer(pop_change, {
-  palette: ['red', 'black', 'lime'],
-  min: -500,
-  max: 500
-}, 'pop_change', true, 0.9);
+
+var nl_change = n_2013
+  .subtract(n_2000)
+  .clip(coastGrids) // clip it to the coastal ecoregions/grids
+Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -5, max: 20}, 'nl_change', true, 0.9)
+
+// average change in nightlights per ecoregion
+var nl_changePerEcoregion = nl_change.reduceRegions({
+  collection: coast_ecoregions, 
+  reducer: ee.Reducer.mean(), 
+  scale: 1000, // note computing at a larger scale for speed
+});
+print (nl_changePerEcoregion.first()) // look at properties of the first one
+
