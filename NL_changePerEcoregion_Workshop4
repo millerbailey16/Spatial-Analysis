@@ -2,5 +2,4 @@ var nl_changePerEcoregion = ee.FeatureCollection(
   'projects/mb5370-module-5-earth-engine/assets/nl_changePerEcoregion'
 );
 
-print(nl_changePerEcoregion);
-Map.addLayer(nl_changePerEcoregion, {}, 'Nightlight Change per Grid');projects/mb5370-module-5-earth-engine/assets/nl_changePerEcoregion
+print('Nightlight asset:', nl_changePerEcoregion);
