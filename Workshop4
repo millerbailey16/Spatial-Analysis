@@ -63,6 +63,19 @@ var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_5deg');
 
 Map.addLayer(grid, {color: 'white'}, '5 Degree Grid');
 
-// Import a coastline
-var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
-Map.addLayer(coast, {color:'yellow'}, 'coast') //coastline dataset
+// Load global coastline
+var coastline = ee.FeatureCollection('ACTUAL_DATASET_ID');
+
+// Filter grid to coastline
+var coastGrids = grid.filterBounds(coastline);
+
+// Calculate population change
+var pop_change = population_2015
+  .subtract(population_2000)
+  .clip(coastGrids);
+
+Map.addLayer(pop_change, {
+  palette: ['red', 'black', 'lime'],
+  min: -500,
+  max: 500
+}, 'pop_change', true, 0.9);
