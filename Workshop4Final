@@ -22,6 +22,42 @@ var HeronIsland = /* color: #9dff00 */ee.Feature(
         {
           "Station": "DaydreamIsland",
           "system:index": "0"
+        }),
+    HamiltonIsland = /* color: #ff0000 */ee.Feature(
+        ee.Geometry.Point([148.95540665069797, -20.346423448315225]),
+        {
+          "Station": "HamiltonIsland",
+          "system:index": "0"
+        }),
+    Haleakala = /* color: #c000ff */ee.Feature(
+        ee.Geometry.Point([-156.25000419926155, 20.714950868066413]),
+        {
+          "Station": "HaleakalaFieldStation",
+          "system:index": "0"
+        }),
+    HogaIsland = /* color: #0000ff */ee.Feature(
+        ee.Geometry.Point([123.7623869571721, -5.47469458027074]),
+        {
+          "Station": "HogaIslandStation",
+          "system:index": "0"
+        }),
+    UtilaIsland = /* color: #999900 */ee.Feature(
+        ee.Geometry.Point([-86.89689317790985, 16.098709442342717]),
+        {
+          "Station": "UtilaWhaleSharkCenter",
+          "system:index": "0"
+        }),
+    CapeTown = /* color: #00c6d0 */ee.Feature(
+        ee.Geometry.Point([18.430529040336612, -34.193679868531206]),
+        {
+          "Station": "CapeRADD",
+          "system:index": "0"
+        }),
+    NOAAFisheriesGalveston = /* color: #ff9999 */ee.Feature(
+        ee.Geometry.Point([-94.82421364879607, 29.28711480983876]),
+        {
+          "Station": "NOAAFisheriesGalvestonLab",
+          "system:index": "0"
         });
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Global Variables
@@ -35,3 +71,34 @@ Map.setCenter(146.500, -18.634, 17);
 Map.setCenter(145.44647541, -14.66767257, 17);
 //Daydream Island 
 Map.setCenter(148.81555647, -20.25161732, 17);
+//Hamilton Island 
+Map.setCenter(148.95757924, -20.34639327, 17);
+//Haleakala field station
+Map.setCenter(-156.250000, 20.715000, 17);
+//Hoga island marine station
+Map.setCenter(123.774130, -5.466740, 17)
+//Utila whale shark research center 
+Map.setCenter(-86.89692, 16.09739, 17)
+//Cape RADD research and diver development 
+Map.setCenter(18.4315, -34.1936, 17)
+//NOAA fisheries galveston laboratory 
+Map.setCenter(-94.8260, 29.2850, 17)
+
+//Combine all 10 individual features into one featurecollection 
+// Combine all 10 research stations into one FeatureCollection
+
+var field_stations = ee.FeatureCollection([
+  HeronIsland,
+  OrpheusIsland,
+  LizardIsland,
+  DaydreamIsland,
+  HamiltonIsland,
+  Haleakala,
+  HogaIsland,
+  UtilaIsland,
+  CapeTown,
+  NOAAFisheriesGalveston
+]);
+
+// Check the FeatureCollection
+print('Research Stations', field_stations);
