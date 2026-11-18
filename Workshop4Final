@@ -1,14 +1,20 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var geometry = /* color: #d622a7 */ee.Feature(
-        ee.Geometry.Point([151.91504004862583, -23.442313865669167]),
+var HeronIsland = /* color: #9dff00 */ee.Feature(
+        ee.Geometry.Point([151.91297539615633, -23.442161514601295]),
         {
-          "Station": "Heron Island",
+          "Station": "HeronIsland",
+          "system:index": "0"
+        }),
+    OrpheusIsland = /* color: #fb15d4 */ee.Feature(
+        ee.Geometry.Point([146.50063588178134, -18.6342407756202]),
+        {
+          "Station": "OrpheusIsland",
           "system:index": "0"
         });
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Global Variables
 var distance = 800 // metres we are allowed to snorkel from the station
-
 Map.setOptions('SATELLITE')
 Map.setCenter( 151.914, -23.441, 17) // zoom
 
+Map.setCenter(146.500, -18.634, 17);
