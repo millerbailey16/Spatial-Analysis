@@ -149,7 +149,7 @@ var coral_area = coral //binary 1 == coral
   .reduceRegions({
     collection: bufferedStations,
     reducer: ee.Reducer.sum(),
-    scale: 10
+    scale: 5
   });
   //inspect results 
   print('Coral area by station:', coral_area);
@@ -160,3 +160,6 @@ var coral_area = coral //binary 1 == coral
   print('First station result:', coral_area.first());
   //check all 10 stations 
   print('Coral area results:', coral_area);
+  
+  //display the coral results on the map 
+  Map.addLayer(coral_area, {}, 'Coral area by station');
