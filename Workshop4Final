@@ -141,3 +141,21 @@ var bufferer = function(feature) {
 var bufferedStations = field_stations.map(bufferer);
 
 Map.addLayer(bufferedStations, {color: 'yellow'}, 'All station buffers');
+
+//calculate coral area within the buffers 
+var coral_area = coral
+  .multiply(ee.Image.pixelArea())
+  .reduceRegions({
+    collection: bufferedStations,
+    reducer: ee.Reducer.sum(),
+    scale: 10
+  });
+  //inspect results 
+  print('Coral area by station:', coral_area);
+  //print results in simpler format 
+  print('Station coral areas:', coral_area.select(['Station', 'sum']));
+  
+  //print first stations result 
+  print('First station result:', coral_area.first());
+  //check all 10 stations 
+  print('Coral area results:', coral_area);
