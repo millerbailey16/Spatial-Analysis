@@ -1,0 +1,14 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var geometry = /* color: #d622a7 */ee.Feature(
+        ee.Geometry.Point([151.91504004862583, -23.442313865669167]),
+        {
+          "Station": "Heron Island",
+          "system:index": "0"
+        });
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Global Variables
+var distance = 800 // metres we are allowed to snorkel from the station
+
+Map.setOptions('SATELLITE')
+Map.setCenter( 151.914, -23.441, 17) // zoom
+
