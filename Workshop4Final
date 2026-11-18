@@ -1,6 +1,53 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var HeronIsland = /* color: #9dff00 */ee.Feature(
-        ee.Geometry.Point([151.91297539615633, -23.442161514601295]),
+var HeronIsland = 
+    /* color: #9dff00 */
+    /* displayProperties: [
+      {
+        "type": "marker"
+      },
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Feature(
+        ee.Geometry({
+          "type": "GeometryCollection",
+          "geometries": [
+            {
+              "type": "Point",
+              "coordinates": [
+                151.91297539615633,
+                -23.442161514601295
+              ]
+            },
+            {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    151.90382902438205,
+                    -23.4345697298819
+                  ],
+                  [
+                    151.90382902438205,
+                    -23.450476460403298
+                  ],
+                  [
+                    151.92254011446994,
+                    -23.450476460403298
+                  ],
+                  [
+                    151.92254011446994,
+                    -23.4345697298819
+                  ]
+                ]
+              ],
+              "geodesic": false,
+              "evenOdd": true
+            }
+          ],
+          "coordinates": []
+        }),
         {
           "Station": "HeronIsland",
           "system:index": "0"
@@ -175,4 +222,26 @@ Export.table.toDrive({
   description: 'exportToDrive',
   fileNamePrefix: 'research_stations',
   fileFormat: 'CSV'
+});
+
+//checking geometry 
+print(HeronIsland.geometry());
+
+//extracting the rectangle from heron island
+var geometry = ee.Feature(HeronIsland).geometry().geometries().get(1);
+
+geometry = ee.Geometry(geometry);
+
+//export image 
+var exportImage = ACA.clip(geometry);
+
+Map.addLayer(exportImage);
+
+//export image as geotiff 
+Export.image.toDrive({
+  image: exportImage,
+  description: 'exportImageToDrive',
+  fileNamePrefix: 'aca_heron',
+  fileFormat: 'GeoTIFF',
+  scale: 5
 });
