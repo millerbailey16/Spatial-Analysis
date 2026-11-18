@@ -163,3 +163,16 @@ var coral_area = coral //binary 1 == coral
   
   //display the coral results on the map 
   Map.addLayer(coral_area, {}, 'Coral area by station');
+  
+  //sort the results from highest to lowest coral area
+  var sorted_coral = coral_area.sort('sum', false);
+
+print('Stations ranked by coral area:', sorted_coral);
+
+//export results as CSV file 
+Export.table.toDrive({
+  collection: coral_area,
+  description: 'exportToDrive',
+  fileNamePrefix: 'research_stations',
+  fileFormat: 'CSV'
+});
