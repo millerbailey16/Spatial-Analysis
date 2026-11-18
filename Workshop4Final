@@ -58,7 +58,8 @@ var HeronIsland = /* color: #9dff00 */ee.Feature(
         {
           "Station": "NOAAFisheriesGalvestonLab",
           "system:index": "0"
-        });
+        }),
+    ACA = ee.Image("ACA/reef_habitat/v2_0");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Global Variables
 var distance = 800 // metres we are allowed to snorkel from the station
@@ -102,3 +103,41 @@ var field_stations = ee.FeatureCollection([
 
 // Check the FeatureCollection
 print('Research Stations', field_stations);
+
+//check the benthic class names 
+
+//import allen coral atlas data 
+ee.Image("ACA/reef_habitat/v2_0")
+print(ACA);
+
+//print and review
+Map.addLayer(ACA.select('benthic'), {}, 'ACA benthic');
+
+//check the benthic class names 
+print('Benthic class names:', ACA.get('benthic_class_names'));
+print('Benthic class values:', ACA.get('benthic_class_values'));
+
+//create a coral/algae layer
+var coral = ACA.select('benthic').eq(15);
+
+Map.addLayer(coral, {min: 0, max: 1}, 'Coral/Algae');
+
+//Mask out zero values and have coral only 
+var coral_masked = coral.selfMask();
+
+Map.addLayer(coral_masked, {palette: ['red']}, 'Coral only');
+
+//testing buffer station 
+var buffered = ee.Feature(field_stations.first()).buffer(800);
+
+Map.addLayer(buffered, {color: 'yellow'}, '800m buffer');
+
+//function to buffer every station 
+var bufferer = function(feature) {
+  var buffered = feature.buffer(800);
+  return buffered;
+};
+//buffering all 10 stations 
+var bufferedStations = field_stations.map(bufferer);
+
+Map.addLayer(bufferedStations, {color: 'yellow'}, 'All station buffers');
