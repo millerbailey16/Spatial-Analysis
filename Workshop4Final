@@ -252,3 +252,4 @@ Export.image.toDrive({
   fileFormat: 'GeoTIFF',
   scale: 5
 });
+//testing git synchronization
